@@ -60,6 +60,22 @@
       }
     }
 
+    @keyframes marqueeOnce {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-120%);
+      }
+    }
+
+    .marquee-once-text {
+      display: inline-block;
+      white-space: nowrap;
+      transform: translateX(100%);
+      animation: marqueeOnce 7.5s linear 1 forwards;
+    }
+
     .view-animate {
       animation: viewEnter 0.42s var(--ease-spring) both;
     }
@@ -119,8 +135,8 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-install-pwa" onclick="installPwaApp()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold btn-smooth shadow">
-          Installer l'appli
+        <button id="btn-install-pwa" onclick="installPwaApp()" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold btn-smooth shadow">
+          Télécharger l'appli
         </button>
         <button id="btn-change-code" onclick="openChangeCodeModal()" class="hidden px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold btn-smooth">
           Changer code
@@ -131,6 +147,11 @@
       </div>
     </div>
   </header>
+
+  <!-- MESSAGE DE BIENVENUE DÉFILANT (UNE SEULE FOIS À L'OUVERTURE DE CHAQUE INTERFACE) -->
+  <div id="welcome-marquee-bar" class="hidden bg-blue-950/90 text-blue-100 border-b border-blue-800/70 overflow-hidden py-1.5 px-4">
+    <div id="welcome-marquee-text" class="marquee-once-text text-xs font-bold tracking-wide"></div>
+  </div>
 
   <!-- BANNIÈRE DE NOTIFICATION EN HAUT DE L'ÉCRAN -->
   <div id="top-alert-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl px-4 py-3.5 rounded-2xl shadow-2xl border text-sm font-bold flex items-center justify-between gap-3 banner-animate">
@@ -144,7 +165,7 @@
     <section id="view-login" class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 border border-slate-200/80 mt-2 sm:mt-4 view-animate">
       <div class="mb-6">
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-900 border border-blue-200/70 mb-2.5">
-          Firebase Cloud • Accès sécurisé
+          Accès sécurisé
         </span>
         <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Connexion</h2>
         <p class="text-sm text-slate-500 mt-1">
@@ -437,10 +458,10 @@
 
         <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div>
-              <h3 class="font-extrabold text-base text-slate-900">Liste des employés</h3>
-              <p class="text-xs text-slate-500">Recherche en direct par matricule et QR code intégré à la fiche</p>
-            </div>
+            <button type="button" id="btn-toggle-employees-list" onclick="toggleEmployeesListSection()"
+              class="px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold btn-smooth shadow-sm self-start">
+              Liste des employés
+            </button>
             <button type="button" onclick="toggleDeleteEmployeeBox()"
               class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold btn-smooth self-start sm:self-auto">
               Supprimer un employé
@@ -462,13 +483,16 @@
             </div>
           </div>
 
-          <div>
-            <input id="emp-search-input" type="text" oninput="renderCompanyEmployees()" placeholder="Rechercher par matricule ou nom..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-sm" />
-          </div>
+          <div id="employees-list-collapsible" class="hidden space-y-3 panel-animate">
+            <div>
+              <input id="emp-search-input" list="matricule-suggestions" type="text" oninput="renderCompanyEmployees()" placeholder="Rechercher par matricule..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-sm uppercase font-semibold" />
+              <datalist id="matricule-suggestions"></datalist>
+            </div>
 
-          <div id="comp-employees-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
-            <p class="text-sm text-slate-400">Chargement...</p>
+            <div id="comp-employees-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+              <p class="text-sm text-slate-400">Chargement...</p>
+            </div>
           </div>
         </div>
       </div>
@@ -524,7 +548,7 @@
       <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-1.5">
-            Point de service • Firestore temps réel
+            Point de service
           </span>
           <h2 id="rest-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Espace Restaurant</h2>
           <p id="rest-subtitle" class="text-sm text-slate-500"></p>
@@ -630,12 +654,16 @@
     let pendingSetupUser = null;
     let expandedClientMenuCode = '';
     let activeQrEmployeeMatricule = '';
+    let isEmployeesListOpen = false;
     let companyEmployeesCache = [];
     let companyConsumptionsCache = [];
     let companyRechargesCache = [];
     let restaurantReportCache = [];
     let saCompanyReportCache = [];
     let saActiveReportCompany = { code: '', name: '' };
+
+    // Cache mémoire de session pour accélérer le scan
+    let sessionLinksCache = { loadedAt: 0, pairs: new Set(), blockedCompanies: new Set(), blockedRestaurants: new Set() };
 
     let html5QrScanner = null;
     let activeScannerMode = null;
@@ -645,19 +673,32 @@
     let topAlertTimer = null;
     let deferredInstallPrompt = null;
 
+    function playWelcomeOnce(message) {
+      const bar = document.getElementById('welcome-marquee-bar');
+      const textEl = document.getElementById('welcome-marquee-text');
+      if (!bar || !textEl) return;
+
+      bar.classList.add('hidden');
+      textEl.classList.remove('marquee-once-text');
+      void textEl.offsetWidth;
+      textEl.textContent = message;
+      bar.classList.remove('hidden');
+      textEl.classList.add('marquee-once-text');
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const btn = document.getElementById('btn-install-pwa');
-      if (btn) btn.classList.remove('hidden');
     });
 
     window.installPwaApp = async function () {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById('btn-install-pwa').classList.add('hidden');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      alert('Pour télécharger/installer Ma Cantine : ouvrez le menu du navigateur (⋮) puis choisissez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».');
     };
 
     function todayLocalStr() {
@@ -749,7 +790,10 @@
           enterAuthenticatedView();
         } catch (e) {
           sessionStorage.removeItem('ma_cantine_user');
+          playWelcomeOnce('Bienvenue sur Ma Cantine — Connectez-vous pour commencer.');
         }
+      } else {
+        playWelcomeOnce('Bienvenue sur Ma Cantine — Connectez-vous pour commencer.');
       }
 
       if ('serviceWorker' in navigator) {
@@ -776,6 +820,7 @@
       document.getElementById('btn-logout').classList.add('hidden');
       document.getElementById('btn-change-code').classList.add('hidden');
       document.getElementById('header-subtitle').textContent = 'Gestion des repas d\'entreprise';
+      playWelcomeOnce('Bienvenue sur Ma Cantine — Connectez-vous pour commencer.');
     };
 
     window.logout = function () {
@@ -793,19 +838,38 @@
       return { id: d.id, ...d.data() };
     }
 
-    async function isCompanyOrRestBlocked(companyCode, restaurantCode) {
-      const compCode = String(companyCode || '').trim().toUpperCase();
-      const restCode = String(restaurantCode || '').trim().toLowerCase();
+    async function refreshSessionLinksCache(force = false) {
+      const now = Date.now();
+      if (!force && sessionLinksCache.loadedAt && (now - sessionLinksCache.loadedAt) < 60000) {
+        return sessionLinksCache;
+      }
       const snap = await getDocs(collection(db, 'links_resto'));
+      const pairs = new Set();
+      const blockedCompanies = new Set();
+      const blockedRestaurants = new Set();
+
       for (const docSnap of snap.docs) {
         const data = docSnap.data();
         const rowComp = String(data.company_code || '').trim().toUpperCase();
         const rowRest = String(data.restaurant_code || '').trim().toLowerCase();
         const status = String(data.status || 'ACTIF').trim().toUpperCase();
-        if ((compCode && rowComp === compCode) || (restCode && rowRest === restCode)) {
-          if (status === 'BLOQUÉ' || status === 'BLOQUE') return true;
+        if (rowComp && rowRest) pairs.add(`${rowComp}__${rowRest}`);
+        if (status === 'BLOQUÉ' || status === 'BLOQUE') {
+          if (rowComp) blockedCompanies.add(rowComp);
+          if (rowRest) blockedRestaurants.add(rowRest);
         }
       }
+
+      sessionLinksCache = { loadedAt: now, pairs, blockedCompanies, blockedRestaurants };
+      return sessionLinksCache;
+    }
+
+    async function isCompanyOrRestBlocked(companyCode, restaurantCode, useCache = false) {
+      const compCode = String(companyCode || '').trim().toUpperCase();
+      const restCode = String(restaurantCode || '').trim().toLowerCase();
+      const cache = await refreshSessionLinksCache(!useCache);
+      if (compCode && cache.blockedCompanies.has(compCode)) return true;
+      if (restCode && cache.blockedRestaurants.has(restCode)) return true;
       return false;
     }
 
@@ -840,7 +904,7 @@
       const compCode = String(userDoc.company_code || '').trim().toUpperCase();
       const restCode = String(userDoc.restaurant_code || '').trim().toLowerCase();
 
-      if (role !== 'super_admin' && await isCompanyOrRestBlocked(compCode, restCode)) {
+      if (role !== 'super_admin' && await isCompanyOrRestBlocked(compCode, restCode, false)) {
         errEl.textContent = 'Ce compte ou cette société est actuellement bloqué(e).';
         errEl.classList.remove('hidden');
         return;
@@ -986,26 +1050,32 @@
         document.getElementById('header-subtitle').textContent = `Super-Admin • ${currentUser.username}`;
         document.getElementById('sa-current-username-label').textContent = currentUser.username;
         document.getElementById('view-super-admin').classList.remove('hidden');
+        playWelcomeOnce(`Bienvenue ${currentUser.full_name || currentUser.username} sur l'espace Super-Admin Ma Cantine.`);
         loadSuperAdminClients();
       } else if (currentUser.role === 'company_admin') {
-        document.getElementById('header-subtitle').textContent = `${currentUser.full_name || currentUser.company_code} • ${currentUser.username}`;
-        document.getElementById('comp-title').textContent = currentUser.full_name || currentUser.company_code;
+        const compLabel = currentUser.full_name || currentUser.company_code;
+        document.getElementById('header-subtitle').textContent = `${compLabel} • ${currentUser.username}`;
+        document.getElementById('comp-title').textContent = compLabel;
         document.getElementById('comp-subtitle').textContent = `Code Société : ${currentUser.company_code} • Connecté : ${currentUser.username}`;
         document.getElementById('view-company').classList.remove('hidden');
+        playWelcomeOnce(`Bienvenue ${compLabel} sur votre espace Ma Cantine.`);
+        isEmployeesListOpen = false;
+        document.getElementById('employees-list-collapsible').classList.add('hidden');
         switchCompanyTab('employees');
         loadCompanyData();
       } else if (currentUser.role === 'restaurant_operator') {
-        document.getElementById('header-subtitle').textContent = `${currentUser.full_name || currentUser.restaurant_code} • ${currentUser.username}`;
-        document.getElementById('rest-title').textContent = currentUser.full_name || currentUser.restaurant_code;
+        const restLabel = currentUser.full_name || currentUser.restaurant_code;
+        document.getElementById('header-subtitle').textContent = `${restLabel} • ${currentUser.username}`;
+        document.getElementById('rest-title').textContent = restLabel;
         document.getElementById('rest-subtitle').textContent = `Code Restaurant : ${currentUser.restaurant_code} • Connecté : ${currentUser.username}`;
         document.getElementById('view-restaurant').classList.remove('hidden');
+        playWelcomeOnce(`Bienvenue ${restLabel} sur votre espace restaurant Ma Cantine.`);
+        refreshSessionLinksCache(true);
         switchRestaurantTab('scan');
       }
     }
 
-    // =========================================================================
     // SUPER-ADMIN
-    // =========================================================================
     window.editSuperAdminUsername = async function () {
       const nextUsername = prompt('Nouvel identifiant Super-Admin :', currentUser.username);
       if (!nextUsername) return;
@@ -1105,6 +1175,7 @@
         restaurant_code: restaurantCode
       });
 
+      sessionLinksCache.loadedAt = 0;
       msgEl.className = 'text-sm rounded-xl p-3 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
       msgEl.textContent = `Client ${companyName} et restaurant ${restaurantName} créés !`;
       document.getElementById('create-client-form').reset();
@@ -1126,6 +1197,7 @@
       for (const d of snap.docs) {
         await updateDoc(doc(db, 'links_resto', d.id), { status: nextStatus });
       }
+      sessionLinksCache.loadedAt = 0;
       alert(nextStatus === 'BLOQUÉ' ? `Société ${companyCode} bloquée.` : `Société ${companyCode} réactivée.`);
       loadSuperAdminClients();
     };
@@ -1156,6 +1228,7 @@
         await deleteDoc(doc(db, 'employees', d.id));
       }
 
+      sessionLinksCache.loadedAt = 0;
       if (expandedClientMenuCode === companyCode) expandedClientMenuCode = '';
       alert(`Société ${companyCode} et ses comptes liés supprimés.`);
       loadSuperAdminClients();
@@ -1399,9 +1472,19 @@
       openPrintHtml(`Rapport ${saActiveReportCompany.name} (${dateVal})`, document.getElementById('sa-report-table-wrap').innerHTML);
     };
 
-    // =========================================================================
     // ESPACE SOCIÉTÉ
-    // =========================================================================
+    window.toggleEmployeesListSection = function () {
+      isEmployeesListOpen = !isEmployeesListOpen;
+      const wrap = document.getElementById('employees-list-collapsible');
+      const btn = document.getElementById('btn-toggle-employees-list');
+      wrap.classList.toggle('hidden', !isEmployeesListOpen);
+      btn.textContent = isEmployeesListOpen ? 'Masquer la liste des employés' : 'Liste des employés';
+      if (isEmployeesListOpen) {
+        renderCompanyEmployees();
+        document.getElementById('emp-search-input').focus();
+      }
+    };
+
     window.switchCompanyTab = function (tab) {
       ['employees', 'reports', 'recharges'].forEach(t => {
         document.getElementById(`comp-tab-${t}`).classList.toggle('hidden', t !== tab);
@@ -1435,14 +1518,24 @@
         qr_value: String(d.data().qr_value || `${compCode}:${String(d.data().matricule || '').toUpperCase()}`)
       })).sort((a, b) => a.matricule.localeCompare(b.matricule));
 
+      const dl = document.getElementById('matricule-suggestions');
+      if (dl) {
+        dl.innerHTML = companyEmployeesCache
+          .map(e => `<option value="${e.matricule}">${e.full_name}</option>`)
+          .join('');
+      }
+
       companyConsumptionsCache = consSnap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
 
-      renderCompanyEmployees();
+      if (isEmployeesListOpen) {
+        renderCompanyEmployees();
+      }
       renderCompanyReport();
     };
 
     window.renderCompanyEmployees = function () {
+      if (!isEmployeesListOpen) return;
       const q = (document.getElementById('emp-search-input').value || '').trim().toLowerCase();
       const listEl = document.getElementById('comp-employees-list');
 
@@ -1637,6 +1730,9 @@
       msgEl.textContent = `Employé ${fullName} (${matricule}) ajouté !`;
       document.getElementById('add-employee-form').reset();
       activeQrEmployeeMatricule = matricule;
+      isEmployeesListOpen = true;
+      document.getElementById('employees-list-collapsible').classList.remove('hidden');
+      document.getElementById('btn-toggle-employees-list').textContent = 'Masquer la liste des employés';
       loadCompanyData();
     };
 
@@ -1828,9 +1924,7 @@
       openPrintHtml(`Rapport Recharges ${currentUser.company_code} (${dateSuffix})`, document.getElementById('comp-recharges-table').innerHTML);
     };
 
-    // =========================================================================
-    // ESPACE RESTAURANT (SCAN -1 & REMBOURSEMENT +1 VIA TRANSACTION FIRESTORE)
-    // =========================================================================
+    // ESPACE RESTAURANT
     window.switchRestaurantTab = function (tab) {
       stopActiveScanner();
       ['scan', 'refund', 'report'].forEach(t => {
@@ -1870,6 +1964,7 @@
         return;
       }
 
+      await refreshSessionLinksCache(true);
       await stopActiveScanner();
       activeScannerMode = mode;
 
@@ -1886,7 +1981,7 @@
             const cleanText = String(decodedText || '').trim();
             const now = Date.now();
             if (isScanBusy) return;
-            if (cleanText === lastScannedCode && (now - lastScannedAt) < 1000) return;
+            if (cleanText === lastScannedCode && (now - lastScannedAt) < 850) return;
 
             isScanBusy = true;
             lastScannedCode = cleanText;
@@ -1895,7 +1990,7 @@
             try {
               await processQrScan(mode, cleanText);
             } finally {
-              setTimeout(() => { isScanBusy = false; }, 250);
+              setTimeout(() => { isScanBusy = false; }, 180);
             }
           },
           () => {}
@@ -1910,13 +2005,17 @@
       const today = todayLocalStr();
       const timeNow = nowTimeStr();
 
-      if (await isCompanyOrRestBlocked(companyCode, restaurantCode)) {
+      const cache = await refreshSessionLinksCache(false);
+      if (cache.blockedCompanies.has(companyCode) || cache.blockedRestaurants.has(restaurantCode)) {
         return { success: false, reason: 'BLOCKED', message: 'Société ou restaurant bloqué(e) : scan refusé.' };
       }
 
-      const linkSnap = await getDoc(doc(db, 'links_resto', `${companyCode}__${restaurantCode}`));
-      if (!linkSnap.exists()) {
-        return { success: false, reason: 'UNAUTHORIZED', message: `Société ${companyCode} non liée à ce restaurant.` };
+      if (!cache.pairs.has(`${companyCode}__${restaurantCode}`)) {
+        const linkSnap = await getDoc(doc(db, 'links_resto', `${companyCode}__${restaurantCode}`));
+        if (!linkSnap.exists()) {
+          return { success: false, reason: 'UNAUTHORIZED', message: `Société ${companyCode} non liée à ce restaurant.` };
+        }
+        cache.pairs.add(`${companyCode}__${restaurantCode}`);
       }
 
       const consSnap = await getDocs(
@@ -1988,7 +2087,7 @@
     async function executeFirestoreRefundByQr(restaurantCode, companyCode, matricule) {
       const today = todayLocalStr();
 
-      if (await isCompanyOrRestBlocked(companyCode, restaurantCode)) {
+      if (await isCompanyOrRestBlocked(companyCode, restaurantCode, true)) {
         return { success: false, reason: 'BLOCKED', message: 'Société ou restaurant bloqué(e) : remboursement refusé.' };
       }
 
