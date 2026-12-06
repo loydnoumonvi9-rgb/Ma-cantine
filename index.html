@@ -18,10 +18,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(99, 102, 241, 0.14), transparent 40%),
-        linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #eef2f6 100%);
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #eef2f6 100%);
       color: #0f172a;
       min-height: 100vh;
       overflow-x: hidden;
@@ -30,33 +27,33 @@
     @keyframes viewEnter {
       0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.988);
+        transform: translateY(12px);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
     @keyframes panelReveal {
       0% {
         opacity: 0;
-        transform: translateY(-8px) scale(0.98);
+        transform: translateY(-6px);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
     @keyframes bannerDrop {
       0% {
         opacity: 0;
-        transform: translate(-50%, -22px) scale(0.96);
+        transform: translate(-50%, -14px);
       }
       100% {
         opacity: 1;
-        transform: translate(-50%, 0) scale(1);
+        transform: translate(-50%, 0);
       }
     }
 
@@ -73,45 +70,36 @@
       display: inline-block;
       white-space: nowrap;
       transform: translateX(100%);
-      animation: marqueeOnce 7.5s linear 1 forwards;
+      animation: marqueeOnce 7s linear 1 forwards;
+      will-change: transform;
     }
 
     .view-animate {
-      animation: viewEnter 0.42s var(--ease-spring) both;
+      animation: viewEnter 0.3s var(--ease-spring) both;
     }
 
     .panel-animate {
-      animation: panelReveal 0.28s var(--ease-spring) both;
+      animation: panelReveal 0.2s var(--ease-spring) both;
     }
 
     .banner-animate {
-      animation: bannerDrop 0.32s var(--ease-spring) both;
+      animation: bannerDrop 0.24s var(--ease-spring) both;
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow:
-        0 14px 30px -12px rgba(15, 23, 42, 0.08),
-        0 4px 12px -6px rgba(30, 58, 138, 0.06);
-      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), border-color 0.25s ease;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
     }
 
     .interactive-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(148, 163, 184, 0.75);
-      box-shadow:
-        0 18px 34px -14px rgba(15, 23, 42, 0.12),
-        0 6px 14px -8px rgba(30, 58, 138, 0.08);
+      transform: translateY(-1px);
+      border-color: #94a3b8;
     }
 
     .btn-smooth {
-      transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-    }
-
-    .btn-smooth:hover {
-      transform: translateY(-1px);
+      transition: transform 0.14s var(--ease-spring), background-color 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-smooth:active {
@@ -122,10 +110,10 @@
 <body class="min-h-screen text-slate-800">
 
   <!-- EN-TÊTE -->
-  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30 border-b border-white/10">
+  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-md sticky top-0 z-30 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-base tracking-tight shrink-0 shadow-inner">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-base tracking-tight shrink-0">
           MC
         </div>
         <div class="min-w-0">
@@ -149,12 +137,12 @@
   </header>
 
   <!-- MESSAGE DE BIENVENUE DÉFILANT (UNE SEULE FOIS À L'OUVERTURE DE CHAQUE INTERFACE) -->
-  <div id="welcome-marquee-bar" class="hidden bg-blue-950/90 text-blue-100 border-b border-blue-800/70 overflow-hidden py-1.5 px-4">
+  <div id="welcome-marquee-bar" class="hidden bg-blue-950 text-blue-100 border-b border-blue-800/70 overflow-hidden py-1.5 px-4">
     <div id="welcome-marquee-text" class="marquee-once-text text-xs font-bold tracking-wide"></div>
   </div>
 
   <!-- BANNIÈRE DE NOTIFICATION EN HAUT DE L'ÉCRAN -->
-  <div id="top-alert-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl px-4 py-3.5 rounded-2xl shadow-2xl border text-sm font-bold flex items-center justify-between gap-3 banner-animate">
+  <div id="top-alert-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl px-4 py-3.5 rounded-2xl shadow-xl border text-sm font-bold flex items-center justify-between gap-3 banner-animate">
     <span id="top-alert-text"></span>
     <button type="button" onclick="hideTopAlert()" class="text-xs font-extrabold px-2 py-1 rounded-lg bg-black/10 hover:bg-black/20 shrink-0">✕</button>
   </div>
@@ -162,7 +150,7 @@
   <main class="max-w-6xl mx-auto px-4 py-6">
 
     <!-- ÉCRAN 1 : CONNEXION -->
-    <section id="view-login" class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 border border-slate-200/80 mt-2 sm:mt-4 view-animate">
+    <section id="view-login" class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 border border-slate-200 mt-2 sm:mt-4 view-animate">
       <div class="mb-6">
         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-900 border border-blue-200/70 mb-2.5">
           Accès sécurisé
@@ -189,14 +177,14 @@
         <div id="login-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 font-medium panel-animate"></div>
 
         <button type="submit" id="login-submit-btn"
-          class="w-full py-3.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm btn-smooth shadow-md shadow-blue-950/15">
+          class="w-full py-3.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm btn-smooth shadow-sm">
           Continuer
         </button>
       </form>
     </section>
 
     <!-- ÉCRAN 2 : PREMIÈRE CONNEXION -->
-    <section id="view-setup-code" class="hidden max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 border border-slate-200/80 mt-2 sm:mt-4 view-animate">
+    <section id="view-setup-code" class="hidden max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-7 border border-slate-200 mt-2 sm:mt-4 view-animate">
       <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 mb-2.5">
         Activation du compte
       </span>
@@ -230,7 +218,7 @@
     </section>
 
     <!-- MODALE : CHANGER SON CODE D'ACCÈS -->
-    <div id="modal-change-code" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div id="modal-change-code" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 panel-animate">
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-extrabold text-slate-900">Modifier mon code d'accès</h3>
@@ -269,7 +257,7 @@
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Espace Super-Admin</h2>
           <p class="text-sm text-slate-500">Créez les sociétés et restaurants, gérez les comptes, statuts et rapports.</p>
         </div>
-        <div class="bg-slate-50/90 border border-slate-200 rounded-2xl px-4 py-3 flex items-center justify-between sm:justify-end gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center justify-between sm:justify-end gap-3">
           <div class="text-left sm:text-right">
             <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Identifiant Super-Admin</p>
             <p id="sa-current-username-label" class="text-sm font-extrabold text-slate-900"></p>
@@ -286,7 +274,7 @@
           <p class="text-xs text-slate-500 mb-4">Les clients créeront eux-mêmes leur code d'accès à leur première connexion.</p>
 
           <form id="create-client-form" onsubmit="handleCreateClient(event)" class="space-y-4">
-            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
               <p class="text-xs font-extrabold text-blue-950 uppercase tracking-wider">1. Informations Société</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -307,7 +295,7 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
               <p class="text-xs font-extrabold text-blue-950 uppercase tracking-wider">2. Informations Restaurant lié</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -352,16 +340,25 @@
         </div>
       </div>
 
-      <div id="sa-company-report-panel" class="hidden glass-card rounded-3xl p-6 border border-blue-200/80 space-y-4 panel-animate">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+      <!-- RAPPORT SOCIÉTÉ CÔTÉ SUPER-ADMIN (JOURNALIER OU DU... AU...) -->
+      <div id="sa-company-report-panel" class="hidden glass-card rounded-3xl p-6 border border-blue-200 space-y-4 panel-animate">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Rapport journalier société</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Rapport société (Journalier ou Période)</span>
             <h3 id="sa-report-title" class="text-lg font-extrabold text-slate-900"></h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="sa-report-date" type="date" onchange="refreshSuperAdminCompanyReport()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Journalier :</label>
+            <input id="sa-report-date" type="date" onchange="onSaReportSingleDateChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Du :</label>
+            <input id="sa-report-from" type="date" onchange="onSaReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Au :</label>
+            <input id="sa-report-to" type="date" onchange="onSaReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <button type="button" onclick="clearSaReportFilters()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold btn-smooth">
+              Effacer date
+            </button>
             <button type="button" onclick="exportSaReportCsv()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold btn-smooth">
-              Télécharger CSV
+              CSV
             </button>
             <button type="button" onclick="printSaReport()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold btn-smooth">
               Imprimer
@@ -372,11 +369,14 @@
           </div>
         </div>
 
-        <div id="sa-report-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div id="sa-report-table-wrap" class="overflow-x-auto"></div>
+        <p id="sa-report-hint" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+          Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.
+        </p>
+        <div id="sa-report-summary" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="sa-report-table-wrap" class="hidden overflow-x-auto"></div>
       </div>
 
-      <div id="sa-code-history-panel" class="hidden glass-card rounded-3xl p-6 border border-indigo-200/80 space-y-4 panel-animate">
+      <div id="sa-code-history-panel" class="hidden glass-card rounded-3xl p-6 border border-indigo-200 space-y-4 panel-animate">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-800">Journal de sécurité</span>
@@ -405,7 +405,7 @@
             Employés & Crédits
           </button>
           <button type="button" onclick="switchCompanyTab('reports')" id="tab-comp-reports" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold btn-smooth">
-            Rapport Journalier
+            Rapport Consommation
           </button>
           <button type="button" onclick="switchCompanyTab('recharges')" id="tab-comp-recharges" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold btn-smooth">
             Rapport Recharges
@@ -468,7 +468,7 @@
             </button>
           </div>
 
-          <div id="delete-employee-box" class="hidden p-4 rounded-2xl bg-red-50/85 border border-red-200 space-y-3 panel-animate">
+          <div id="delete-employee-box" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 space-y-3 panel-animate">
             <div class="flex items-center justify-between">
               <p class="text-xs font-extrabold uppercase tracking-wider text-red-800">Supprimer un employé par matricule</p>
               <button type="button" onclick="toggleDeleteEmployeeBox()" class="text-xs font-bold text-red-700 hover:underline">Fermer</button>
@@ -486,7 +486,7 @@
           <div id="employees-list-collapsible" class="hidden space-y-3 panel-animate">
             <div>
               <input id="emp-search-input" list="matricule-suggestions" type="text" oninput="renderCompanyEmployees()" placeholder="Rechercher par matricule..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-sm uppercase font-semibold" />
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm uppercase font-semibold" />
               <datalist id="matricule-suggestions"></datalist>
             </div>
 
@@ -497,16 +497,25 @@
         </div>
       </div>
 
+      <!-- RAPPORT CONSOMMATION SOCIÉTÉ (JOURNALIER OU DU... AU...) -->
       <div id="comp-tab-reports" class="hidden glass-card rounded-3xl p-6 space-y-4 panel-animate">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h3 class="font-extrabold text-base text-slate-900">Rapport journalier de consommation</h3>
-            <p class="text-xs text-slate-500">Synthèse repas servis, remboursés et net consommé</p>
+            <h3 class="font-extrabold text-base text-slate-900">Rapport de consommation</h3>
+            <p class="text-xs text-slate-500">Choisissez une date (Journalier) ou une période (Du ... au ...)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="comp-report-date" type="date" onchange="loadCompanyData()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Journalier :</label>
+            <input id="comp-report-date" type="date" onchange="onCompReportSingleDateChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Du :</label>
+            <input id="comp-report-from" type="date" onchange="onCompReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Au :</label>
+            <input id="comp-report-to" type="date" onchange="onCompReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <button type="button" onclick="clearCompReportFilters()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold btn-smooth">
+              Effacer date
+            </button>
             <button type="button" onclick="exportCompanyReportCsv()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold btn-smooth">
-              Télécharger CSV
+              CSV
             </button>
             <button type="button" onclick="printCompanyReport()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold btn-smooth">
               Imprimer
@@ -514,23 +523,32 @@
           </div>
         </div>
 
-        <div id="comp-report-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div id="comp-report-table" class="overflow-x-auto"></div>
+        <p id="comp-report-hint" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+          Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.
+        </p>
+        <div id="comp-report-summary" class="hidden grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="comp-report-table" class="hidden overflow-x-auto"></div>
       </div>
 
+      <!-- RAPPORT RECHARGES SOCIÉTÉ (JOURNALIER OU DU... AU...) -->
       <div id="comp-tab-recharges" class="hidden glass-card rounded-3xl p-6 space-y-4 panel-animate">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h3 class="font-extrabold text-base text-slate-900">Rapport des recharges</h3>
-            <p class="text-xs text-slate-500">Extrayez les recharges par date choisie ou affichez toutes les dates</p>
+            <p class="text-xs text-slate-500">Choisissez une date (Journalier) ou une période (Du ... au ...)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="comp-recharge-date" type="date" onchange="loadCompanyRecharges()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Journalier :</label>
+            <input id="comp-recharge-date" type="date" onchange="onCompRechargeSingleDateChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Du :</label>
+            <input id="comp-recharge-from" type="date" onchange="onCompRechargeRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Au :</label>
+            <input id="comp-recharge-to" type="date" onchange="onCompRechargeRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
             <button type="button" onclick="clearRechargeDateFilter()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold btn-smooth">
-              Toutes dates
+              Effacer date
             </button>
             <button type="button" onclick="exportCompanyRechargesCsv()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold btn-smooth">
-              Télécharger CSV
+              CSV
             </button>
             <button type="button" onclick="printCompanyRecharges()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold btn-smooth">
               Imprimer
@@ -538,8 +556,11 @@
           </div>
         </div>
 
-        <div id="comp-recharges-summary" class="grid grid-cols-2 gap-3"></div>
-        <div id="comp-recharges-table" class="overflow-x-auto"></div>
+        <p id="comp-recharges-hint" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+          Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport des recharges.
+        </p>
+        <div id="comp-recharges-summary" class="hidden grid-cols-2 gap-3"></div>
+        <div id="comp-recharges-table" class="hidden overflow-x-auto"></div>
       </div>
     </section>
 
@@ -561,7 +582,7 @@
             Remboursement QR (+1)
           </button>
           <button type="button" onclick="switchRestaurantTab('report')" id="tab-rest-report" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold btn-smooth">
-            Rapport Journalier
+            Rapport
           </button>
         </div>
       </div>
@@ -596,16 +617,25 @@
         <div id="refund-result-box" class="hidden p-4 rounded-2xl border text-sm font-semibold panel-animate"></div>
       </div>
 
+      <!-- RAPPORT RESTAURANT (JOURNALIER OU DU... AU...) -->
       <div id="rest-tab-report" class="hidden glass-card rounded-3xl p-6 space-y-4 panel-animate">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h3 class="font-extrabold text-base text-slate-900">Rapport journalier du restaurant</h3>
-            <p class="text-xs text-slate-500">Synthèse repas servis, remboursés et net du jour</p>
+            <h3 class="font-extrabold text-base text-slate-900">Rapport du restaurant</h3>
+            <p class="text-xs text-slate-500">Choisissez une date (Journalier) ou une période (Du ... au ...)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="rest-report-date" type="date" onchange="loadRestaurantReport()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Journalier :</label>
+            <input id="rest-report-date" type="date" onchange="onRestReportSingleDateChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Du :</label>
+            <input id="rest-report-from" type="date" onchange="onRestReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <label class="text-xs font-bold text-slate-600">Au :</label>
+            <input id="rest-report-to" type="date" onchange="onRestReportRangeChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+            <button type="button" onclick="clearRestReportFilters()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold btn-smooth">
+              Effacer date
+            </button>
             <button type="button" onclick="exportRestaurantReportCsv()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold btn-smooth">
-              Télécharger CSV
+              CSV
             </button>
             <button type="button" onclick="printRestaurantReport()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold btn-smooth">
               Imprimer
@@ -613,8 +643,11 @@
           </div>
         </div>
 
-        <div id="rest-report-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div id="rest-report-table" class="overflow-x-auto"></div>
+        <p id="rest-report-hint" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+          Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.
+        </p>
+        <div id="rest-report-summary" class="hidden grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="rest-report-table" class="hidden overflow-x-auto"></div>
       </div>
     </section>
 
@@ -656,13 +689,13 @@
     let activeQrEmployeeMatricule = '';
     let isEmployeesListOpen = false;
     let companyEmployeesCache = [];
+    let employeesCacheLoaded = false;
     let companyConsumptionsCache = [];
     let companyRechargesCache = [];
     let restaurantReportCache = [];
     let saCompanyReportCache = [];
     let saActiveReportCompany = { code: '', name: '' };
 
-    // Cache mémoire de session pour accélérer le scan
     let sessionLinksCache = { loadedAt: 0, pairs: new Set(), blockedCompanies: new Set(), blockedRestaurants: new Set() };
 
     let html5QrScanner = null;
@@ -778,11 +811,24 @@
       if (banner) banner.classList.add('hidden');
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('comp-report-date').value = todayLocalStr();
-      document.getElementById('rest-report-date').value = todayLocalStr();
-      document.getElementById('sa-report-date').value = todayLocalStr();
+    function resolveDateSelection(singleDate, fromDate, toDate) {
+      const s = String(singleDate || '').trim();
+      const f = String(fromDate || '').trim();
+      const t = String(toDate || '').trim();
 
+      if (s) {
+        return { valid: true, mode: 'single', date: s, label: s };
+      }
+      if (f && t) {
+        if (f <= t) {
+          return { valid: true, mode: 'range', from: f, to: t, label: `Du ${f} au ${t}` };
+        }
+        return { valid: false, error: 'La date « Du » doit être antérieure ou égale à la date « Au ».' };
+      }
+      return { valid: false, mode: 'empty' };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
       const saved = sessionStorage.getItem('ma_cantine_user');
       if (saved) {
         try {
@@ -825,6 +871,8 @@
 
     window.logout = function () {
       currentUser = null;
+      employeesCacheLoaded = false;
+      companyEmployeesCache = [];
       sessionStorage.removeItem('ma_cantine_user');
       backToLogin();
     };
@@ -840,7 +888,7 @@
 
     async function refreshSessionLinksCache(force = false) {
       const now = Date.now();
-      if (!force && sessionLinksCache.loadedAt && (now - sessionLinksCache.loadedAt) < 60000) {
+      if (!force && sessionLinksCache.loadedAt && (now - sessionLinksCache.loadedAt) < 120000) {
         return sessionLinksCache;
       }
       const snap = await getDocs(collection(db, 'links_resto'));
@@ -1060,9 +1108,11 @@
         document.getElementById('view-company').classList.remove('hidden');
         playWelcomeOnce(`Bienvenue ${compLabel} sur votre espace Ma Cantine.`);
         isEmployeesListOpen = false;
+        employeesCacheLoaded = false;
         document.getElementById('employees-list-collapsible').classList.add('hidden');
+        document.getElementById('btn-toggle-employees-list').textContent = 'Liste des employés';
         switchCompanyTab('employees');
-        loadCompanyData();
+        ensureCompanyEmployeesLoaded(false);
       } else if (currentUser.role === 'restaurant_operator') {
         const restLabel = currentUser.full_name || currentUser.restaurant_code;
         document.getElementById('header-subtitle').textContent = `${restLabel} • ${currentUser.username}`;
@@ -1289,7 +1339,7 @@
         const isMenuOpen = expandedClientMenuCode === c.company_code;
 
         return `
-          <div class="p-3.5 rounded-2xl border interactive-card ${isBlocked ? 'border-red-200 bg-red-50/50' : 'border-slate-200 bg-slate-50/90'} space-y-2">
+          <div class="p-3.5 rounded-2xl border interactive-card ${isBlocked ? 'border-red-200 bg-red-50/50' : 'border-slate-200 bg-slate-50'} space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2">
@@ -1350,14 +1400,8 @@
       listEl.innerHTML = '<p class="text-xs text-slate-500">Chargement de l\'historique...</p>';
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      const snap = await getDocs(collection(db, 'code_history'));
-      const items = [];
-      for (const d of snap.docs) {
-        const it = d.data();
-        if (String(it.company_code || '').toUpperCase() === companyCode.toUpperCase()) {
-          items.push(it);
-        }
-      }
+      const snap = await getDocs(query(collection(db, 'code_history'), where('company_code', '==', companyCode.toUpperCase())));
+      const items = snap.docs.map(d => d.data());
       items.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
 
       if (!items.length) {
@@ -1366,7 +1410,7 @@
       }
 
       listEl.innerHTML = items.map(it => `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
           <div>
             <p class="font-bold text-slate-900">${it.action_type || 'Modification'} — <span class="text-blue-900">${it.username}</span> (${it.role})</p>
             <p class="text-slate-500">Société : ${it.company_code || '-'} • Restaurant : ${it.restaurant_code || '-'}</p>
@@ -1380,11 +1424,24 @@
       document.getElementById('sa-code-history-panel').classList.add('hidden');
     };
 
+    function hideSaReportDisplay(message) {
+      saCompanyReportCache = [];
+      const hint = document.getElementById('sa-report-hint');
+      hint.textContent = message;
+      hint.classList.remove('hidden');
+      document.getElementById('sa-report-summary').classList.add('hidden');
+      document.getElementById('sa-report-summary').classList.remove('grid');
+      document.getElementById('sa-report-table-wrap').classList.add('hidden');
+    }
+
     window.openSuperAdminCompanyReport = async function (companyCode, companyName) {
       saActiveReportCompany = { code: companyCode, name: companyName };
       document.getElementById('sa-company-report-panel').classList.remove('hidden');
       document.getElementById('sa-report-title').textContent = `${companyName} (${companyCode})`;
-      await refreshSuperAdminCompanyReport();
+      document.getElementById('sa-report-date').value = '';
+      document.getElementById('sa-report-from').value = '';
+      document.getElementById('sa-report-to').value = '';
+      hideSaReportDisplay('Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
       document.getElementById('sa-company-report-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
@@ -1392,25 +1449,70 @@
       document.getElementById('sa-company-report-panel').classList.add('hidden');
     };
 
+    window.onSaReportSingleDateChange = function () {
+      if (document.getElementById('sa-report-date').value) {
+        document.getElementById('sa-report-from').value = '';
+        document.getElementById('sa-report-to').value = '';
+      }
+      refreshSuperAdminCompanyReport();
+    };
+
+    window.onSaReportRangeChange = function () {
+      if (document.getElementById('sa-report-from').value || document.getElementById('sa-report-to').value) {
+        document.getElementById('sa-report-date').value = '';
+      }
+      refreshSuperAdminCompanyReport();
+    };
+
+    window.clearSaReportFilters = function () {
+      document.getElementById('sa-report-date').value = '';
+      document.getElementById('sa-report-from').value = '';
+      document.getElementById('sa-report-to').value = '';
+      hideSaReportDisplay('Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+    };
+
     window.refreshSuperAdminCompanyReport = async function () {
-      const dateVal = document.getElementById('sa-report-date').value || todayLocalStr();
-      const qCons = query(
-        collection(db, 'consumptions'),
-        where('company_code', '==', saActiveReportCompany.code.toUpperCase()),
-        where('date', '==', dateVal)
+      if (!saActiveReportCompany.code) return;
+      const sel = resolveDateSelection(
+        document.getElementById('sa-report-date').value,
+        document.getElementById('sa-report-from').value,
+        document.getElementById('sa-report-to').value
       );
+
+      if (!sel.valid) {
+        hideSaReportDisplay(sel.error || 'Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+        return;
+      }
+
+      const compCode = saActiveReportCompany.code.toUpperCase();
+      let qCons;
+      if (sel.mode === 'single') {
+        qCons = query(collection(db, 'consumptions'), where('company_code', '==', compCode), where('date', '==', sel.date));
+      } else {
+        qCons = query(
+          collection(db, 'consumptions'),
+          where('company_code', '==', compCode),
+          where('date', '>=', sel.from),
+          where('date', '<=', sel.to)
+        );
+      }
+
       const snap = await getDocs(qCons);
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      items.sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
+      items.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
       saCompanyReportCache = items;
 
       const served = items.filter(i => i.status === 'VALIDÉ').length;
       const refunded = items.filter(i => i.status === 'REMBOURSÉ').length;
       const net = served - refunded;
 
-      document.getElementById('sa-report-summary').innerHTML = `
+      document.getElementById('sa-report-hint').classList.add('hidden');
+      const sumEl = document.getElementById('sa-report-summary');
+      sumEl.classList.remove('hidden');
+      sumEl.classList.add('grid');
+      sumEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="text-xs text-slate-500">Total lignes</p>
+          <p class="text-xs text-slate-500">Total lignes (${sel.label})</p>
           <p class="text-xl font-extrabold text-slate-900">${items.length}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -1429,19 +1531,21 @@
 
       const rowsHtml = items.length ? items.map(it => `
         <tr class="border-b border-slate-100 text-xs">
-          <td class="py-2.5 px-3 font-semibold">${it.time || '-'}</td>
+          <td class="py-2.5 px-3 font-semibold">${it.date || '-'} ${it.time || ''}</td>
           <td class="py-2.5 px-3 font-bold">${it.matricule}</td>
           <td class="py-2.5 px-3">${it.full_name}</td>
           <td class="py-2.5 px-3">${it.restaurant_code}</td>
           <td class="py-2.5 px-3 font-bold ${it.status === 'VALIDÉ' ? 'text-emerald-700' : 'text-amber-700'}">${it.status}</td>
         </tr>
-      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune consommation pour cette date.</td></tr>`;
+      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune consommation pour cette sélection.</td></tr>`;
 
-      document.getElementById('sa-report-table-wrap').innerHTML = `
+      const tableWrap = document.getElementById('sa-report-table-wrap');
+      tableWrap.classList.remove('hidden');
+      tableWrap.innerHTML = `
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
-              <th class="py-2.5 px-3">Heure</th>
+              <th class="py-2.5 px-3">Date & Heure</th>
               <th class="py-2.5 px-3">Matricule</th>
               <th class="py-2.5 px-3">Nom</th>
               <th class="py-2.5 px-3">Restaurant</th>
@@ -1451,7 +1555,7 @@
           <tbody>
             ${rowsHtml}
             <tr class="bg-slate-100 font-extrabold text-xs border-t-2 border-slate-300">
-              <td colspan="3" class="py-2.5 px-3">TOTAL</td>
+              <td colspan="3" class="py-2.5 px-3">TOTAL (${sel.label})</td>
               <td class="py-2.5 px-3">Servis: ${served} / Remb: ${refunded}</td>
               <td class="py-2.5 px-3 text-blue-950">Net: ${net}</td>
             </tr>
@@ -1461,25 +1565,26 @@
     };
 
     window.exportSaReportCsv = function () {
-      const dateVal = document.getElementById('sa-report-date').value || todayLocalStr();
-      const rows = [['Heure', 'Matricule', 'Nom', 'Restaurant', 'Statut', 'Date']];
-      saCompanyReportCache.forEach(it => rows.push([it.time, it.matricule, it.full_name, it.restaurant_code, it.status, it.date]));
-      downloadCsvFile(`rapport_${saActiveReportCompany.code}_${dateVal}.csv`, rows);
+      if (!saCompanyReportCache.length) return;
+      const rows = [['Date', 'Heure', 'Matricule', 'Nom', 'Restaurant', 'Statut']];
+      saCompanyReportCache.forEach(it => rows.push([it.date, it.time, it.matricule, it.full_name, it.restaurant_code, it.status]));
+      downloadCsvFile(`rapport_${saActiveReportCompany.code}.csv`, rows);
     };
 
     window.printSaReport = function () {
-      const dateVal = document.getElementById('sa-report-date').value || todayLocalStr();
-      openPrintHtml(`Rapport ${saActiveReportCompany.name} (${dateVal})`, document.getElementById('sa-report-table-wrap').innerHTML);
+      if (!saCompanyReportCache.length) return;
+      openPrintHtml(`Rapport ${saActiveReportCompany.name}`, document.getElementById('sa-report-table-wrap').innerHTML);
     };
 
     // ESPACE SOCIÉTÉ
-    window.toggleEmployeesListSection = function () {
+    window.toggleEmployeesListSection = async function () {
       isEmployeesListOpen = !isEmployeesListOpen;
       const wrap = document.getElementById('employees-list-collapsible');
       const btn = document.getElementById('btn-toggle-employees-list');
       wrap.classList.toggle('hidden', !isEmployeesListOpen);
       btn.textContent = isEmployeesListOpen ? 'Masquer la liste des employés' : 'Liste des employés';
       if (isEmployeesListOpen) {
+        await ensureCompanyEmployeesLoaded(false);
         renderCompanyEmployees();
         document.getElementById('emp-search-input').focus();
       }
@@ -1496,19 +1601,17 @@
         }
       });
 
-      if (tab === 'recharges') {
+      if (tab === 'reports') {
+        loadCompanyConsumptionsReport();
+      } else if (tab === 'recharges') {
         loadCompanyRecharges();
       }
     };
 
-    window.loadCompanyData = async function () {
-      const dateFilter = document.getElementById('comp-report-date').value || todayLocalStr();
+    async function ensureCompanyEmployeesLoaded(force = false) {
+      if (employeesCacheLoaded && !force) return;
       const compCode = currentUser.company_code.toUpperCase();
-
-      const [empSnap, consSnap] = await Promise.all([
-        getDocs(query(collection(db, 'employees'), where('company_code', '==', compCode))),
-        getDocs(query(collection(db, 'consumptions'), where('company_code', '==', compCode), where('date', '==', dateFilter)))
-      ]);
+      const empSnap = await getDocs(query(collection(db, 'employees'), where('company_code', '==', compCode)));
 
       companyEmployeesCache = empSnap.docs.map(d => ({
         matricule: String(d.data().matricule || '').toUpperCase(),
@@ -1518,21 +1621,15 @@
         qr_value: String(d.data().qr_value || `${compCode}:${String(d.data().matricule || '').toUpperCase()}`)
       })).sort((a, b) => a.matricule.localeCompare(b.matricule));
 
+      employeesCacheLoaded = true;
+
       const dl = document.getElementById('matricule-suggestions');
       if (dl) {
         dl.innerHTML = companyEmployeesCache
           .map(e => `<option value="${e.matricule}">${e.full_name}</option>`)
           .join('');
       }
-
-      companyConsumptionsCache = consSnap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
-
-      if (isEmployeesListOpen) {
-        renderCompanyEmployees();
-      }
-      renderCompanyReport();
-    };
+    }
 
     window.renderCompanyEmployees = function () {
       if (!isEmployeesListOpen) return;
@@ -1553,7 +1650,7 @@
         const safeName = (emp.full_name || '').replace(/'/g, "\\'");
 
         return `
-          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/90 interactive-card space-y-3">
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 interactive-card space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <p class="font-bold text-slate-900">${emp.full_name} <span class="text-xs font-extrabold text-blue-900">(${emp.matricule})</span></p>
@@ -1693,10 +1790,11 @@
         return;
       }
       await deleteDoc(ref);
+      companyEmployeesCache = companyEmployeesCache.filter(e => e.matricule !== mat);
       document.getElementById('delete-emp-matricule-input').value = '';
       if (activeQrEmployeeMatricule === mat) activeQrEmployeeMatricule = '';
       alert(`Employé supprimé (${mat}).`);
-      loadCompanyData();
+      renderCompanyEmployees();
     };
 
     window.handleAddEmployee = async function (e) {
@@ -1718,13 +1816,18 @@
       }
 
       const qrValue = `${compCode}:${matricule}`;
-      await setDoc(ref, {
+      const newEmp = {
         matricule,
         company_code: compCode,
         full_name: fullName,
         credits: 0,
         qr_value: qrValue
-      });
+      };
+      await setDoc(ref, newEmp);
+
+      companyEmployeesCache = [...companyEmployeesCache.filter(x => x.matricule !== matricule), newEmp]
+        .sort((a, b) => a.matricule.localeCompare(b.matricule));
+      employeesCacheLoaded = true;
 
       msgEl.className = 'text-xs rounded-xl p-2.5 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
       msgEl.textContent = `Employé ${fullName} (${matricule}) ajouté !`;
@@ -1733,7 +1836,7 @@
       isEmployeesListOpen = true;
       document.getElementById('employees-list-collapsible').classList.remove('hidden');
       document.getElementById('btn-toggle-employees-list').textContent = 'Masquer la liste des employés';
-      loadCompanyData();
+      renderCompanyEmployees();
     };
 
     window.handleRechargeEmployee = async function (e) {
@@ -1772,25 +1875,93 @@
           time: nowTimeStr()
         });
 
+        companyEmployeesCache = companyEmployeesCache.map(x =>
+          x.matricule === matricule ? { ...x, credits: result.newCredits } : x
+        );
+
         msgEl.className = 'text-xs rounded-xl p-2.5 font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
         msgEl.textContent = `Recharge validée ! Nouveau solde : ${result.newCredits} crédit(s).`;
         document.getElementById('recharge-employee-form').reset();
-        loadCompanyData();
+        renderCompanyEmployees();
       } catch (err) {
         msgEl.className = 'text-xs rounded-xl p-2.5 font-medium bg-red-50 text-red-700 border border-red-200';
         msgEl.textContent = err.message || 'Erreur lors de la recharge.';
       }
     };
 
-    function renderCompanyReport() {
+    function hideCompReportDisplay(message) {
+      companyConsumptionsCache = [];
+      const hint = document.getElementById('comp-report-hint');
+      hint.textContent = message;
+      hint.classList.remove('hidden');
+      document.getElementById('comp-report-summary').classList.add('hidden');
+      document.getElementById('comp-report-summary').classList.remove('grid');
+      document.getElementById('comp-report-table').classList.add('hidden');
+    }
+
+    window.onCompReportSingleDateChange = function () {
+      if (document.getElementById('comp-report-date').value) {
+        document.getElementById('comp-report-from').value = '';
+        document.getElementById('comp-report-to').value = '';
+      }
+      loadCompanyConsumptionsReport();
+    };
+
+    window.onCompReportRangeChange = function () {
+      if (document.getElementById('comp-report-from').value || document.getElementById('comp-report-to').value) {
+        document.getElementById('comp-report-date').value = '';
+      }
+      loadCompanyConsumptionsReport();
+    };
+
+    window.clearCompReportFilters = function () {
+      document.getElementById('comp-report-date').value = '';
+      document.getElementById('comp-report-from').value = '';
+      document.getElementById('comp-report-to').value = '';
+      hideCompReportDisplay('Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+    };
+
+    window.loadCompanyConsumptionsReport = async function () {
+      const sel = resolveDateSelection(
+        document.getElementById('comp-report-date').value,
+        document.getElementById('comp-report-from').value,
+        document.getElementById('comp-report-to').value
+      );
+
+      if (!sel.valid) {
+        hideCompReportDisplay(sel.error || 'Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+        return;
+      }
+
+      const compCode = currentUser.company_code.toUpperCase();
+      let qCons;
+      if (sel.mode === 'single') {
+        qCons = query(collection(db, 'consumptions'), where('company_code', '==', compCode), where('date', '==', sel.date));
+      } else {
+        qCons = query(
+          collection(db, 'consumptions'),
+          where('company_code', '==', compCode),
+          where('date', '>=', sel.from),
+          where('date', '<=', sel.to)
+        );
+      }
+
+      const consSnap = await getDocs(qCons);
+      companyConsumptionsCache = consSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+
       const items = companyConsumptionsCache;
       const served = items.filter(i => i.status === 'VALIDÉ').length;
       const refunded = items.filter(i => i.status === 'REMBOURSÉ').length;
       const net = served - refunded;
 
-      document.getElementById('comp-report-summary').innerHTML = `
+      document.getElementById('comp-report-hint').classList.add('hidden');
+      const sumEl = document.getElementById('comp-report-summary');
+      sumEl.classList.remove('hidden');
+      sumEl.classList.add('grid');
+      sumEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="text-xs text-slate-500">Total lignes</p>
+          <p class="text-xs text-slate-500">Total lignes (${sel.label})</p>
           <p class="text-xl font-extrabold text-slate-900">${items.length}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -1809,19 +1980,21 @@
 
       const rowsHtml = items.length ? items.map(it => `
         <tr class="border-b border-slate-100 text-xs">
-          <td class="py-2.5 px-3 font-semibold">${it.time || '-'}</td>
+          <td class="py-2.5 px-3 font-semibold">${it.date || '-'} ${it.time || ''}</td>
           <td class="py-2.5 px-3 font-bold">${it.matricule}</td>
           <td class="py-2.5 px-3">${it.full_name}</td>
           <td class="py-2.5 px-3">${it.restaurant_code}</td>
           <td class="py-2.5 px-3 font-bold ${it.status === 'VALIDÉ' ? 'text-emerald-700' : 'text-amber-700'}">${it.status}</td>
         </tr>
-      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune consommation pour cette date.</td></tr>`;
+      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune consommation pour cette sélection.</td></tr>`;
 
-      document.getElementById('comp-report-table').innerHTML = `
+      const tableEl = document.getElementById('comp-report-table');
+      tableEl.classList.remove('hidden');
+      tableEl.innerHTML = `
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
-              <th class="py-2.5 px-3">Heure</th>
+              <th class="py-2.5 px-3">Date & Heure</th>
               <th class="py-2.5 px-3">Matricule</th>
               <th class="py-2.5 px-3">Nom</th>
               <th class="py-2.5 px-3">Restaurant</th>
@@ -1831,49 +2004,97 @@
           <tbody>
             ${rowsHtml}
             <tr class="bg-slate-100 font-extrabold text-xs border-t-2 border-slate-300">
-              <td colspan="3" class="py-2.5 px-3">TOTAL</td>
+              <td colspan="3" class="py-2.5 px-3">TOTAL (${sel.label})</td>
               <td class="py-2.5 px-3">Servis: ${served} / Remb: ${refunded}</td>
               <td class="py-2.5 px-3 text-blue-950">Net: ${net}</td>
             </tr>
           </tbody>
         </table>
       `;
-    }
+    };
 
     window.exportCompanyReportCsv = function () {
-      const dateVal = document.getElementById('comp-report-date').value || todayLocalStr();
-      const rows = [['Heure', 'Matricule', 'Nom', 'Restaurant', 'Statut', 'Date']];
-      companyConsumptionsCache.forEach(it => rows.push([it.time, it.matricule, it.full_name, it.restaurant_code, it.status, it.date]));
-      downloadCsvFile(`consommations_${currentUser.company_code}_${dateVal}.csv`, rows);
+      if (!companyConsumptionsCache.length) return;
+      const rows = [['Date', 'Heure', 'Matricule', 'Nom', 'Restaurant', 'Statut']];
+      companyConsumptionsCache.forEach(it => rows.push([it.date, it.time, it.matricule, it.full_name, it.restaurant_code, it.status]));
+      downloadCsvFile(`consommations_${currentUser.company_code}.csv`, rows);
     };
 
     window.printCompanyReport = function () {
-      const dateVal = document.getElementById('comp-report-date').value || todayLocalStr();
-      openPrintHtml(`Rapport Consommations ${currentUser.company_code} (${dateVal})`, document.getElementById('comp-report-table').innerHTML);
+      if (!companyConsumptionsCache.length) return;
+      openPrintHtml(`Rapport Consommations ${currentUser.company_code}`, document.getElementById('comp-report-table').innerHTML);
+    };
+
+    function hideCompRechargesDisplay(message) {
+      companyRechargesCache = [];
+      const hint = document.getElementById('comp-recharges-hint');
+      hint.textContent = message;
+      hint.classList.remove('hidden');
+      document.getElementById('comp-recharges-summary').classList.add('hidden');
+      document.getElementById('comp-recharges-summary').classList.remove('grid');
+      document.getElementById('comp-recharges-table').classList.add('hidden');
+    }
+
+    window.onCompRechargeSingleDateChange = function () {
+      if (document.getElementById('comp-recharge-date').value) {
+        document.getElementById('comp-recharge-from').value = '';
+        document.getElementById('comp-recharge-to').value = '';
+      }
+      loadCompanyRecharges();
+    };
+
+    window.onCompRechargeRangeChange = function () {
+      if (document.getElementById('comp-recharge-from').value || document.getElementById('comp-recharge-to').value) {
+        document.getElementById('comp-recharge-date').value = '';
+      }
+      loadCompanyRecharges();
     };
 
     window.clearRechargeDateFilter = function () {
       document.getElementById('comp-recharge-date').value = '';
-      loadCompanyRecharges();
+      document.getElementById('comp-recharge-from').value = '';
+      document.getElementById('comp-recharge-to').value = '';
+      hideCompRechargesDisplay('Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport des recharges.');
     };
 
     window.loadCompanyRecharges = async function () {
+      const sel = resolveDateSelection(
+        document.getElementById('comp-recharge-date').value,
+        document.getElementById('comp-recharge-from').value,
+        document.getElementById('comp-recharge-to').value
+      );
+
+      if (!sel.valid) {
+        hideCompRechargesDisplay(sel.error || 'Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport des recharges.');
+        return;
+      }
+
       const compCode = currentUser.company_code.toUpperCase();
-      const selectedDate = document.getElementById('comp-recharge-date').value || '';
+      let qRech;
+      if (sel.mode === 'single') {
+        qRech = query(collection(db, 'recharges'), where('company_code', '==', compCode), where('date', '==', sel.date));
+      } else {
+        qRech = query(
+          collection(db, 'recharges'),
+          where('company_code', '==', compCode),
+          where('date', '>=', sel.from),
+          where('date', '<=', sel.to)
+        );
+      }
 
-      const snap = await getDocs(query(collection(db, 'recharges'), where('company_code', '==', compCode)));
-      let allItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      allItems.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
-
-      companyRechargesCache = selectedDate
-        ? allItems.filter(it => String(it.date || '').trim() === selectedDate)
-        : allItems;
+      const snap = await getDocs(qRech);
+      companyRechargesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
 
       const totalAmount = companyRechargesCache.reduce((acc, it) => acc + parseCredits(it.amount), 0);
 
-      document.getElementById('comp-recharges-summary').innerHTML = `
+      document.getElementById('comp-recharges-hint').classList.add('hidden');
+      const sumEl = document.getElementById('comp-recharges-summary');
+      sumEl.classList.remove('hidden');
+      sumEl.classList.add('grid');
+      sumEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="text-xs text-slate-500">Nombre de recharges ${selectedDate ? '(' + selectedDate + ')' : ''}</p>
+          <p class="text-xs text-slate-500">Nombre de recharges (${sel.label})</p>
           <p class="text-xl font-extrabold text-slate-900">${companyRechargesCache.length}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -1889,9 +2110,11 @@
           <td class="py-2.5 px-3">${it.full_name}</td>
           <td class="py-2.5 px-3 font-extrabold text-emerald-700">+${it.amount}</td>
         </tr>
-      `).join('') : `<tr><td colspan="4" class="py-4 text-center text-xs text-slate-400">Aucune recharge trouvée ${selectedDate ? 'pour cette date' : ''}.</td></tr>`;
+      `).join('') : `<tr><td colspan="4" class="py-4 text-center text-xs text-slate-400">Aucune recharge trouvée pour cette sélection.</td></tr>`;
 
-      document.getElementById('comp-recharges-table').innerHTML = `
+      const tableEl = document.getElementById('comp-recharges-table');
+      tableEl.classList.remove('hidden');
+      tableEl.innerHTML = `
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
@@ -1904,7 +2127,7 @@
           <tbody>
             ${rowsHtml}
             <tr class="bg-slate-100 font-extrabold text-xs border-t-2 border-slate-300">
-              <td colspan="3" class="py-2.5 px-3">TOTAL ${selectedDate ? '(' + selectedDate + ')' : ''}</td>
+              <td colspan="3" class="py-2.5 px-3">TOTAL (${sel.label})</td>
               <td class="py-2.5 px-3 text-emerald-800">+${totalAmount}</td>
             </tr>
           </tbody>
@@ -1913,15 +2136,15 @@
     };
 
     window.exportCompanyRechargesCsv = function () {
-      const dateSuffix = document.getElementById('comp-recharge-date').value || 'toutes_dates';
+      if (!companyRechargesCache.length) return;
       const rows = [['Date', 'Heure', 'Matricule', 'Nom', 'Credits']];
       companyRechargesCache.forEach(it => rows.push([it.date, it.time, it.matricule, it.full_name, it.amount]));
-      downloadCsvFile(`recharges_${currentUser.company_code}_${dateSuffix}.csv`, rows);
+      downloadCsvFile(`recharges_${currentUser.company_code}.csv`, rows);
     };
 
     window.printCompanyRecharges = function () {
-      const dateSuffix = document.getElementById('comp-recharge-date').value || 'Toutes dates';
-      openPrintHtml(`Rapport Recharges ${currentUser.company_code} (${dateSuffix})`, document.getElementById('comp-recharges-table').innerHTML);
+      if (!companyRechargesCache.length) return;
+      openPrintHtml(`Rapport Recharges ${currentUser.company_code}`, document.getElementById('comp-recharges-table').innerHTML);
     };
 
     // ESPACE RESTAURANT
@@ -2200,24 +2423,79 @@
       showTopAlert('success', res.message, 3800);
     }
 
-    window.loadRestaurantReport = async function () {
-      const dateVal = document.getElementById('rest-report-date').value || todayLocalStr();
-      const restCode = String(currentUser.restaurant_code || '').trim().toLowerCase();
+    function hideRestReportDisplay(message) {
+      restaurantReportCache = [];
+      const hint = document.getElementById('rest-report-hint');
+      hint.textContent = message;
+      hint.classList.remove('hidden');
+      document.getElementById('rest-report-summary').classList.add('hidden');
+      document.getElementById('rest-report-summary').classList.remove('grid');
+      document.getElementById('rest-report-table').classList.add('hidden');
+    }
 
-      const snap = await getDocs(
-        query(collection(db, 'consumptions'), where('restaurant_code', '==', restCode), where('date', '==', dateVal))
+    window.onRestReportSingleDateChange = function () {
+      if (document.getElementById('rest-report-date').value) {
+        document.getElementById('rest-report-from').value = '';
+        document.getElementById('rest-report-to').value = '';
+      }
+      loadRestaurantReport();
+    };
+
+    window.onRestReportRangeChange = function () {
+      if (document.getElementById('rest-report-from').value || document.getElementById('rest-report-to').value) {
+        document.getElementById('rest-report-date').value = '';
+      }
+      loadRestaurantReport();
+    };
+
+    window.clearRestReportFilters = function () {
+      document.getElementById('rest-report-date').value = '';
+      document.getElementById('rest-report-from').value = '';
+      document.getElementById('rest-report-to').value = '';
+      hideRestReportDisplay('Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+    };
+
+    window.loadRestaurantReport = async function () {
+      const sel = resolveDateSelection(
+        document.getElementById('rest-report-date').value,
+        document.getElementById('rest-report-from').value,
+        document.getElementById('rest-report-to').value
       );
+
+      if (!sel.valid) {
+        hideRestReportDisplay(sel.error || 'Définissez une date (Journalier) ou une période complète (Du ... au ...) pour afficher le rapport.');
+        return;
+      }
+
+      const restCode = String(currentUser.restaurant_code || '').trim().toLowerCase();
+      let qCons;
+      if (sel.mode === 'single') {
+        qCons = query(collection(db, 'consumptions'), where('restaurant_code', '==', restCode), where('date', '==', sel.date));
+      } else {
+        qCons = query(
+          collection(db, 'consumptions'),
+          where('restaurant_code', '==', restCode),
+          where('date', '>=', sel.from),
+          where('date', '<=', sel.to)
+        );
+      }
+
+      const snap = await getDocs(qCons);
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')));
+        .sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
       restaurantReportCache = items;
 
       const served = items.filter(i => i.status === 'VALIDÉ').length;
       const refunded = items.filter(i => i.status === 'REMBOURSÉ').length;
       const net = served - refunded;
 
-      document.getElementById('rest-report-summary').innerHTML = `
+      document.getElementById('rest-report-hint').classList.add('hidden');
+      const sumEl = document.getElementById('rest-report-summary');
+      sumEl.classList.remove('hidden');
+      sumEl.classList.add('grid');
+      sumEl.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="text-xs text-slate-500">Total lignes</p>
+          <p class="text-xs text-slate-500">Total lignes (${sel.label})</p>
           <p class="text-xl font-extrabold text-slate-900">${items.length}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
@@ -2236,19 +2514,21 @@
 
       const rowsHtml = items.length ? items.map(it => `
         <tr class="border-b border-slate-100 text-xs">
-          <td class="py-2.5 px-3 font-semibold">${it.time || '-'}</td>
+          <td class="py-2.5 px-3 font-semibold">${it.date || '-'} ${it.time || ''}</td>
           <td class="py-2.5 px-3 font-bold">${it.company_code}</td>
           <td class="py-2.5 px-3 font-bold">${it.matricule}</td>
           <td class="py-2.5 px-3">${it.full_name}</td>
           <td class="py-2.5 px-3 font-bold ${it.status === 'VALIDÉ' ? 'text-emerald-700' : 'text-amber-700'}">${it.status}</td>
         </tr>
-      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune opération pour cette date.</td></tr>`;
+      `).join('') : `<tr><td colspan="5" class="py-4 text-center text-xs text-slate-400">Aucune opération pour cette sélection.</td></tr>`;
 
-      document.getElementById('rest-report-table').innerHTML = `
+      const tableEl = document.getElementById('rest-report-table');
+      tableEl.classList.remove('hidden');
+      tableEl.innerHTML = `
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
-              <th class="py-2.5 px-3">Heure</th>
+              <th class="py-2.5 px-3">Date & Heure</th>
               <th class="py-2.5 px-3">Société</th>
               <th class="py-2.5 px-3">Matricule</th>
               <th class="py-2.5 px-3">Nom</th>
@@ -2258,7 +2538,7 @@
           <tbody>
             ${rowsHtml}
             <tr class="bg-slate-100 font-extrabold text-xs border-t-2 border-slate-300">
-              <td colspan="3" class="py-2.5 px-3">TOTAL</td>
+              <td colspan="3" class="py-2.5 px-3">TOTAL (${sel.label})</td>
               <td class="py-2.5 px-3">Servis: ${served} / Remb: ${refunded}</td>
               <td class="py-2.5 px-3 text-blue-950">Net: ${net}</td>
             </tr>
@@ -2268,15 +2548,15 @@
     };
 
     window.exportRestaurantReportCsv = function () {
-      const dateVal = document.getElementById('rest-report-date').value || todayLocalStr();
-      const rows = [['Heure', 'Societe', 'Matricule', 'Nom', 'Statut', 'Date']];
-      restaurantReportCache.forEach(it => rows.push([it.time, it.company_code, it.matricule, it.full_name, it.status, it.date]));
-      downloadCsvFile(`rapport_resto_${currentUser.restaurant_code}_${dateVal}.csv`, rows);
+      if (!restaurantReportCache.length) return;
+      const rows = [['Date', 'Heure', 'Societe', 'Matricule', 'Nom', 'Statut']];
+      restaurantReportCache.forEach(it => rows.push([it.date, it.time, it.company_code, it.matricule, it.full_name, it.status]));
+      downloadCsvFile(`rapport_resto_${currentUser.restaurant_code}.csv`, rows);
     };
 
     window.printRestaurantReport = function () {
-      const dateVal = document.getElementById('rest-report-date').value || todayLocalStr();
-      openPrintHtml(`Rapport Restaurant ${currentUser.restaurant_code} (${dateVal})`, document.getElementById('rest-report-table').innerHTML);
+      if (!restaurantReportCache.length) return;
+      openPrintHtml(`Rapport Restaurant ${currentUser.restaurant_code}`, document.getElementById('rest-report-table').innerHTML);
     };
 
     // EXPORT & IMPRESSION
